@@ -1,0 +1,181 @@
+/* 🔹 Filter Row */
+.filterRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+/* 🧊 Main Container (Glass Effect) */
+.containerBox {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(14px);
+    border-radius: 14px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+/* 📊 Table Styling */
+.data-table {
+    border-collapse: collapse;
+    width: 100%;
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Table Header */
+.data-table thead th {
+    background: rgba(51, 65, 85, 0.8);
+    color: #f1f5f9;
+    padding: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Table Data */
+.data-table tbody td {
+    padding: 14px;
+    color: #e2e8f0;
+    text-align: center;
+}
+
+/* Hover Effect */
+.data-table tbody tr:hover {
+    background-color: rgba(51, 65, 85, 0.7);
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+/* Alternate Rows */
+.data-table tbody tr:nth-child(even) {
+    background-color: rgba(30, 41, 59, 0.4);
+}
+
+/* 💰 Icons */
+.icons-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* 📅 Date Section */
+.date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* 🔘 Button Container */
+.containerBtn {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+/* 📱 Mobile Button */
+.mobileBtn {
+    display: none !important;
+}
+
+/* 🔳 Icon Buttons */
+.iconBtnBox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(30, 41, 59, 0.6);
+}
+
+/* Active Button */
+.iconActive {
+    background-color: #6C63FF;
+    color: white;
+    box-shadow: 0 0 10px rgba(108, 99, 255, 0.6);
+}
+
+/* Inactive Button */
+.iconDeactive {
+    background-color: rgba(51, 65, 85, 0.6);
+    color: #94a3b8;
+}
+
+/* ✨ Primary Button Style */
+.btnStyle {
+    background: linear-gradient(135deg, #6C63FF, #4f46e5);
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.btnStyle:hover {
+    background: linear-gradient(135deg, #5a52e0, #4338ca);
+    transform: translateY(-1px);
+}
+
+/* 📱 Responsive */
+@media only screen and (max-width: 600px) {
+
+    .filterRow {
+        padding: 0px !important;
+        display: flex;
+        gap: 5px;
+    }
+
+    .addNew {
+        display: none !important;
+    }
+
+    .mobileBtn {
+        display: inline-block !important;
+    }
+
+    .iconBtnBox {
+        border: none;
+    }
+
+    .date {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .date .form-group {
+        width: 90%;
+    }
+
+    .containerBtn {
+        margin-left: 0px !important;
+    }
+}
+
+/* 🔥 Dashboard Cards */
+.cardBox {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    transition: 0.3s ease;
+}
+
+.cardBox:hover {
+    transform: translateY(-5px);
+}
+
+/* Income */
+.cardBox.income {
+    border-left: 5px solid #22c55e;
+}
+
+/* Expense */
+.cardBox.expense {
+    border-left: 5px solid #ef4444;
+}

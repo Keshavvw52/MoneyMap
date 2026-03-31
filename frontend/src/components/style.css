@@ -1,0 +1,60 @@
+
+.navbarCSS {
+    padding: 15px 25px;
+    width: 100%;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between !important;
+
+    
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(12px);
+
+    /* subtle border */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.navItemCSS {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+
+.navTitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: #e2e8f0 !important;
+    letter-spacing: 0.5px;
+}
+
+
+.navbarCSS .btn {
+    background-color: #6C63FF;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.navbarCSS .btn:hover {
+    background-color: #5a52e0;
+}
+
+
+@media only screen and (max-width: 600px) {
+    .navbarCSS {
+        padding: 10px 15px;
+    }
+
+    .navTitle {
+        font-size: 16px;
+    }
+}

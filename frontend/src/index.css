@@ -1,0 +1,56 @@
+/* 🌍 Reset */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* 🌙 Global Theme */
+body {
+    font-family: "Poppins", sans-serif;
+    color: #e2e8f0;
+    min-height: 100vh;
+
+    /* 🔥 Animated Gradient Background */
+    background: linear-gradient(
+        -45deg,
+        #0f172a,
+        #1e293b,
+        #020617,
+        #1e3a8a
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+/* ✨ Smooth animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 🧊 Glass container (reusable) */
+.containerBox {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+
+button {
+    border-radius: 8px !important;
+    font-weight: 500;
+}
+
+
+a {
+    text-decoration: none;
+}
+
+
+img {
+    max-width: 100%;
+    height: auto;
+}
