@@ -52,7 +52,7 @@ const SetAvatar = () => {
     setSelectedSprite(e.target.value);
   };
 
-  // ✅ Save avatar
+  
   const setProfilePicture = async () => {
     if (selectedAvatar === null) {
       toast.error("Please select an avatar", toastOptions);

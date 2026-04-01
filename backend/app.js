@@ -12,10 +12,9 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT;
 
-// ✅ Connect DB
+
 connectDB();
 
-// ✅ SINGLE CORS CONFIG (IMPORTANT)
 app.use(
   cors({
     origin: [
