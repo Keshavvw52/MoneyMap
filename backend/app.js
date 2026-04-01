@@ -17,7 +17,8 @@ const port = process.env.PORT;
 connectDB();
 
 app.use(cors({
-  origin: "*"
+  origin: "https://money-map-lake.vercel.app",
+  credentials: true
 }));
 
 // Middleware
