@@ -145,9 +145,10 @@ const SetAvatar = () => {
             </div>
 
             <select
-              onChange={handleSpriteChange}
-              className="form-select mt-5"
-            >
+  value={selectedSprite}   
+  onChange={handleSpriteChange}
+  className="form-select mt-5"
+>
               {sprites.map((sprite, index) => (
                 <option value={sprite} key={index}>
                   {sprite}

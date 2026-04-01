@@ -16,15 +16,9 @@ const port = process.env.PORT;
 
 connectDB();
 
-app.use(
-  cors({
-    origin: [
-      "http://localhost:3000",
-      "https://your-frontend.vercel.app"
-    ],
-    credentials: true,
-  })
-);
+app.use(cors({
+  origin: "*"
+}));
 
 // Middleware
 app.use(express.json());
