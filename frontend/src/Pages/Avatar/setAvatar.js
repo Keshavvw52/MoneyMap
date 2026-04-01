@@ -3,19 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
-import spinner from "../../assets/gg.gif";
 import "./avatar.css";
 import { Button } from "react-bootstrap";
 import { setAvatarAPI } from "../../utils/ApiRequest.js";
-
-const {
-  uniqueNamesGenerator,
-  colors,
-  animals,
-  countries,
-  names,
-  languages,
-} = require("unique-names-generator");
 
 const SetAvatar = () => {
   const sprites = [
@@ -24,18 +14,14 @@ const SetAvatar = () => {
     "avataaars",
     "bottts",
     "initials",
-    "adventurer-neutral",
-    "big-ears",
-    "big-ears-neutral",
-    "big-smile",
-    "croodles",
-    "identicon",
-    "miniavs",
-    "open-peeps",
-    "personas",
     "pixel-art",
-    "pixel-art-neutral",
   ];
+
+  const navigate = useNavigate();
+
+  const [selectedAvatar, setSelectedAvatar] = useState(null);
+  const [selectedSprite, setSelectedSprite] = useState("adventurer");
+  const [imgURL, setImgURL] = useState([]);
 
   const toastOptions = {
     position: "bottom-right",
@@ -43,49 +29,32 @@ const SetAvatar = () => {
     theme: "dark",
   };
 
-  const navigate = useNavigate();
-
-  const [selectedAvatar, setSelectedAvatar] = useState(undefined);
-  const [loading, setLoading] = useState(false);
-  const [selectedSprite, setSelectedSprite] = useState(sprites[0]);
-
+  // 🔐 Check login
   useEffect(() => {
     if (!localStorage.getItem("user")) {
       navigate("/login");
     }
   }, [navigate]);
 
-  const randomName = () => {
-    return uniqueNamesGenerator({
-      dictionaries: [animals, colors, countries, names, languages],
-      length: 2,
-    });
-  };
-
-  const [imgURL, setImgURL] = useState([
-    `https://api.dicebear.com/7.x/${sprites[0]}/svg?seed=${randomName()}`,
-    `https://api.dicebear.com/7.x/${sprites[0]}/svg?seed=${randomName()}`,
-    `https://api.dicebear.com/7.x/${sprites[0]}/svg?seed=${randomName()}`,
-    `https://api.dicebear.com/7.x/${sprites[0]}/svg?seed=${randomName()}`,
-  ]);
-
-  const handleSpriteChange = (e) => {
-    setSelectedSprite(e.target.value);
-    setLoading(true);
-
-    const imgData = [];
+  // ✅ Generate avatars (FIXED + BIGGER)
+  useEffect(() => {
+    const data = [];
     for (let i = 0; i < 4; i++) {
-      imgData.push(
-        `https://api.dicebear.com/7.x/${e.target.value}/svg?seed=${randomName()}`
+      data.push(
+        `https://api.dicebear.com/7.x/${selectedSprite}/svg?seed=${selectedSprite}-${i}&size=150`
       );
     }
+    setImgURL(data);
+  }, [selectedSprite]);
 
-    setImgURL(imgData);
-    setLoading(false);
+  // 🔁 Change style
+  const handleSpriteChange = (e) => {
+    setSelectedSprite(e.target.value);
   };
 
+  // ✅ Save avatar
   const setProfilePicture = async () => {
-    if (selectedAvatar === undefined) {
+    if (selectedAvatar === null) {
       toast.error("Please select an avatar", toastOptions);
       return;
     }
@@ -104,66 +73,66 @@ const SetAvatar = () => {
         user.isAvatarImageSet = true;
         user.avatarImage = data.image;
         localStorage.setItem("user", JSON.stringify(user));
+
         toast.success("Avatar selected successfully", toastOptions);
         navigate("/");
       } else {
         toast.error("Error setting avatar", toastOptions);
       }
     } catch (err) {
-      toast.error("Something went wrong", toastOptions);
+      toast.error("Server error", toastOptions);
     }
   };
 
   return (
-    <div>
-      {loading ? (
-        <div className="container containerBox">
-          <div className="avatarBox">
-            <img src={spinner} alt="Loading" />
-          </div>
+    <div className="container containerBox">
+      <div className="avatarBox text-center">
+        <h2 className="text-white mt-4 mb-4">Choose Your Avatar</h2>
+
+        {/* ✅ AVATARS */}
+        <div className="d-flex justify-content-center flex-wrap gap-3">
+          {imgURL.map((image, index) => (
+            <img
+              key={index}
+              src={image}
+              alt="avatar"
+              onClick={() => setSelectedAvatar(index)}
+              style={{
+                width: "100px",
+                height: "100px",
+                borderRadius: "50%",
+                cursor: "pointer",
+                border:
+                  selectedAvatar === index
+                    ? "4px solid #6C63FF"
+                    : "2px solid #ccc",
+                padding: "5px",
+                transition: "0.3s",
+              }}
+            />
+          ))}
         </div>
-      ) : (
-        <div className="container containerBox">
-          <div className="avatarBox">
-            <h1 className="text-center text-white mt-5">
-              Choose Your Avatar
-            </h1>
 
-            <div className="row">
-              {imgURL.map((image, index) => (
-                <div key={index} className="col-lg-3 col-md-6 col-6">
-                  <img
-                    src={image}
-                    alt=""
-                    className={`avatar ${
-                      selectedAvatar === index ? "selected" : ""
-                    } imgAvatar mt-5`}
-                    onClick={() => setSelectedAvatar(index)}
-                  />
-                </div>
-              ))}
-            </div>
+        {/* ✅ DROPDOWN */}
+        <select
+          value={selectedSprite}
+          onChange={handleSpriteChange}
+          className="form-select mt-4"
+        >
+          {sprites.map((sprite, index) => (
+            <option value={sprite} key={index}>
+              {sprite}
+            </option>
+          ))}
+        </select>
 
-            <select
-  value={selectedSprite}   
-  onChange={handleSpriteChange}
-  className="form-select mt-5"
->
-              {sprites.map((sprite, index) => (
-                <option value={sprite} key={index}>
-                  {sprite}
-                </option>
-              ))}
-            </select>
+        {/* ✅ BUTTON */}
+        <Button onClick={setProfilePicture} className="mt-4">
+          Set as Profile Picture
+        </Button>
 
-            <Button onClick={setProfilePicture} className="mt-5">
-              Set as Profile Picture
-            </Button>
-          </div>
-
-          <ToastContainer />
-        </div>
-      )}
+        <ToastContainer />
+      </div>
     </div>
   );
 };
